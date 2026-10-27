@@ -143,3 +143,44 @@ round_ratio <- function(est, lower, upper, null = 1, max_decimals = 6L) {
     stringsAsFactors = FALSE
   )
 }
+
+#' Round an estimate with asymmetric errors (PDG rule)
+#'
+#' If the two errors differ by less than 10% of their average, the average is
+#' used as a symmetric error and rounded by `rule`. Otherwise the narrower error
+#' sets the decimal place for both. Estimates and errors are rounded to that
+#' place.
+#'
+#' @param est Estimates.
+#' @param minus,plus Positive lower and upper errors (distances from `est`).
+#' @inheritParams uncertainty_decimals
+#' @return A data frame with `est`, `minus`, `plus`, `decimals`, `symmetric`
+#'   (whether the errors were averaged) and `text`.
+round_asymmetric <- function(est, minus, plus, rule = c("pdg", "gum2", "gum1")) {
+  rule <- match.arg(rule)
+  stopifnot(is.numeric(minus), is.numeric(plus), all(minus > 0), all(plus > 0))
+  n <- max(length(est), length(minus), length(plus))
+  est <- rep_len(est, n)
+  minus <- rep_len(minus, n)
+  plus <- rep_len(plus, n)
+  avg <- (minus + plus) / 2
+  symmetric <- abs(plus - minus) < 0.1 * avg - 1e-12
+  u <- ifelse(symmetric, avg, pmin(minus, plus))
+  d <- uncertainty_decimals(u, rule)
+  e <- round(est, d)
+  lo <- round(ifelse(symmetric, avg, minus), d)
+  hi <- round(ifelse(symmetric, avg, plus), d)
+  data.frame(
+    est = e,
+    minus = lo,
+    plus = hi,
+    decimals = d,
+    symmetric = symmetric,
+    text = ifelse(
+      symmetric,
+      paste0(format_places(e, d), " ± ", format_places(lo, d)),
+      paste0(format_places(e, d), " +", format_places(hi, d), " / -", format_places(lo, d))
+    ),
+    stringsAsFactors = FALSE
+  )
+}

@@ -67,3 +67,30 @@ test_that("round_ratio is vectorised", {
   r <- round_ratio(c(0.90, 1.52), c(0.81, 1.21), c(0.996, 1.91))
   expect_equal(nrow(r), 2L)
 })
+
+test_that("round_asymmetric averages errors within 10% of their average", {
+  r <- round_asymmetric(1.234, 0.119, 0.125)
+  expect_true(r$symmetric)
+  expect_equal(r$text, "1.23 ± 0.12")
+})
+
+test_that("round_asymmetric lets the narrower error set the digits for both", {
+  r <- round_asymmetric(0.827, 0.367, 0.119)
+  expect_false(r$symmetric)
+  expect_equal(r$text, "0.83 +0.12 / -0.37")
+  expect_equal(r$decimals, 2L)
+  # Narrower error is 0.367 here, which PDG rounds to one digit.
+  r2 <- round_asymmetric(0.827, 0.367, 0.9)
+  expect_equal(r2$text, "0.8 +0.9 / -0.4")
+})
+
+test_that("round_asymmetric: a difference of exactly 10% of the average is not symmetric", {
+  expect_false(round_asymmetric(1, 0.19, 0.21)$symmetric)
+  expect_true(round_asymmetric(1, 0.20, 0.21)$symmetric)
+})
+
+test_that("round_asymmetric is vectorised and follows the rule argument", {
+  r <- round_asymmetric(c(0.827, 1.234), c(0.367, 0.119), c(0.119, 0.125), "gum1")
+  expect_equal(nrow(r), 2L)
+  expect_equal(r$text, c("0.8 +0.1 / -0.4", "1.2 ± 0.1"))
+})

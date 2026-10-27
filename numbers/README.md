@@ -28,7 +28,9 @@ round_interval(0.9831, 1.0881, 0.028, "gum1", "outward")
 
 - `round_ratio(est, lower, upper, null = 1)` is Goldilocks rounding (Efird 2021) for odds, risk and hazard ratios. It starts at the PDG digits of the delta-method SE on the ratio scale, then adds decimal places until the rounded interval is on the same side of `null` as the unrounded one. `round_ratio(0.90, 0.81, 0.996)$text` gives `"0.900 [0.810, 0.996]"` where two decimals would show an upper limit of 1.00. `extra` reports the places added beyond the PDG floor.
 
-Not handled: the PDG rule for asymmetric errors. It is in the notes. `round_ratio` is my reading of Efird's one-sentence rule, not a published algorithm, and the PDG floor is my addition.
+- `round_asymmetric(est, minus, plus, rule)` follows PDG for asymmetric errors. Errors within 10% of their average are averaged and shown as `±`. Otherwise the narrower error sets the decimal place for both. `round_asymmetric(0.827, 0.367, 0.119)$text` gives `"0.83 +0.12 / -0.37"`.
+
+`round_ratio` is my reading of Efird's one-sentence rule, not a published algorithm, and the PDG floor is my addition.
 
 ## Tests
 
