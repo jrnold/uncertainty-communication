@@ -366,7 +366,7 @@ Done 2026-10-26: Gelman, PDG, Ehrenberg, TN 1297 section 7, EU guide, first pass
 2. Style guides: none left to read. FT, Times and Tufte dropped. Economist read via the 2023 edition (see Style guides). JRN-382 covered APA 7, ONS, AP 57th, Chicago 18, Urban.
 3. Asymmetric and non-normal uncertainty: researched 2026-10-26 (section above). Still open: no general guidance on
    coverage-preserving rounding for display; skewed-posterior digits beyond Vehtari.
-4. Reader evidence: researched 2026-10-26 (section above); no experiment crosses digits with showing an interval. Jerez-Fernandez 2014 read. Buchanan and Piercey 2023 (closest design) has no accessible full text and was skipped. Still open: a study of that design (candidate for a small survey experiment).
+4. Reader evidence: researched 2026-10-26 (section above); no experiment crosses digits with showing an interval. Jerez-Fernandez 2014 read. Buchanan and Piercey 2023 (closest design) has no accessible full text and was skipped. The gap stays open: a survey experiment on that design was considered and decided against (JRN-396 canceled).
 5. Chart-specific guidance: tick-label precision moved to the data-visualization branch (see Chart scales and units). Still open: tying data-label digits to the plotted interval.
 6. Rounding up to preserve conservatism vs nearest: see the asymmetric section; JCGM 101 uses nearest for endpoints.
 7. Software: researched and fact-checked 2026-10-26 (section above). Nothing left open except the undocumented Stata `regress` default, which was dropped (JRN-400).
