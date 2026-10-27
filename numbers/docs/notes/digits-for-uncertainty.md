@@ -276,8 +276,8 @@ are the only ones that tie digits to use or precision, and neither ties them to 
 a ceiling, not a link to precision, and AP has no entry on margin of error; the link is Poynter's advice. Chicago 18 has no digit rule at all. None says to keep one or two digits of
 the uncertainty and round the estimate to match.
 
-Economist: the 9th ed. (2005, Zotero `CH4BRRIJ`) has its PDF missing on disk, but the 2023 *Writing with Style* is the current guide and I read it from the local epub (row above). The older F1000Research quote ("resist more than one decimal place") matches the 2023 Numbers entry. **Times Style Guide** (`ZLAG3D44`) is an epub whose text the Zotero extraction returns as raw zip, so it was not searched.
-Dropped by decision (2026-10-26): the **FT Style Guide** is out of scope, and Tufte (`WHQ8JDRK`) has nothing on this topic.
+Economist: the 9th ed. (2005, Zotero `CH4BRRIJ`) has its PDF missing on disk, but the 2023 *Writing with Style* is the current guide and I read it from the local epub (row above). The older F1000Research quote ("resist more than one decimal place") matches the 2023 Numbers entry.
+Dropped by decision (2026-10-26): the **FT Style Guide** and the **Times Style Guide** are out of scope, and Tufte (`WHQ8JDRK`) has nothing on this topic.
 
 ## Evidence on readers
 
@@ -343,7 +343,7 @@ Done 2026-10-26: Gelman, PDG, Ehrenberg, TN 1297 section 7, EU guide, first pass
 
 1. Still unread in full: Oppenheimer et al. 2014, van der Bles et al. (2019, 2020; both in Zotero, neither varies digits), the Economist Style Guide
    itself, and TN 1297's PDF (needs OCR). Wainer (1997) read 2026-10-26.
-2. Style guides still not read: Times Style Guide (epub unreadable via Zotero). FT and Tufte dropped. Economist read via the 2023 edition (see Style guides). JRN-382 covered APA 7, ONS, AP 57th, Chicago 18, Urban.
+2. Style guides: none left to read. FT, Times and Tufte dropped. Economist read via the 2023 edition (see Style guides). JRN-382 covered APA 7, ONS, AP 57th, Chicago 18, Urban.
 3. Asymmetric and non-normal uncertainty: researched 2026-10-26 (section above). Still open: no general guidance on
    coverage-preserving rounding for display; skewed-posterior digits beyond Vehtari.
 4. Reader evidence: researched 2026-10-26 (section above); no experiment crosses digits with showing an interval. Still open: Jerez-Fernandez 2014 full text, a study of that design (candidate for a small survey experiment).
