@@ -206,7 +206,7 @@ line by line**; versions are as the agent reported them. Details and quotes: scr
 (not committed). Fact-checked 2026-10-26 by a second subagent against docs, source and local runs (statsmodels, pandas, arviz 0.23.4,
 matplotlib, plotnine, `uncertainties`, `sigfig`, Vega 5.33 and Vega-Lite 5.23 were run; Stata was not available). No table value was wrong; corrections and the four former gaps are in the
 bullets and in "Fact-check results" below. Version numbers with `.9000`-style suffixes are GitHub dev builds; CRAN has modelsummary 2.6.0, gt 1.4.0,
-gtsummary 2.6.1, brms 2.23.0, posterior 1.7.0 (brms 2.23.2 and posterior 1.7.1 not verified).
+gtsummary 2.6.1, brms 2.23.0, posterior 1.7.0 (the brms 2.23.2 and posterior 1.7.1 I first recorded are not on CRAN, which has brms 2.23.0 and posterior 1.7.0; treat them as dev builds or errors).
 
 **Fixed decimals, same for estimate and SE (the common default).**
 
@@ -246,7 +246,11 @@ gtsummary 2.6.1, brms 2.23.0, posterior 1.7.0 (brms 2.23.2 and posterior 1.7.1 n
 **Fact-check results (2026-10-26).**
 - Stata `regress`: `set cformat` sets the format of coefficients, SEs and confidence limits (`set pformat` p-values, `set sformat` test statistics). Unset, the format is the command default, an adaptive `%9.0g`-like format; the manual's example prints `-.0065671` and `.0011662` for the weight coefficient and SE and `40.08452` and `2.02011` for the constant, t to 2 decimals and p to 3. So decimals vary per cell and estimate and SE do not share them. Source: [R] set cformat (https://www.stata.com/manuals/rsetcformat.pdf). The exact digit rule is inferred from that example, not stated.
 - Vega-Lite and Altair compile to Vega, whose axis `tickFormat` reimplements the d3 logic (`formatSpan` with `',f'` and `precisionFixed(tickStep)`): one decimal count per axis set by the tick step, trailing zeros kept, thousands separators. Rendered: [0, 0.25, 1.0] gives 0.0 to 1.0 in steps of 0.2; [0, 0.0003] gives 0.00000 to 0.00030; [0, 25000] gives 0 to 25,000 with commas. Log scales trim trailing zeros. Digits follow tick spacing, not uncertainty.
-- Not verified: `pint` formatting delegation; whether `gtsummary::tbl_regression` uses `style_sigfig` by default (only the `style_*` functions were checked); the pillar `sigfig = 3` default behind `posterior`.
+- Resolved 2026-10-26 (JRN-400, checked by running or reading source):
+  - `pint` 0.26.2 delegates uncertainty formatting to `uncertainties`: a `pint` Quantity of `ufloat(12.2135, 0.03215)` prints `12.213+/-0.032 meter` and of `ufloat(0.8271, 0.1192)` prints `0.83+/-0.12 meter`, the PDG output.
+  - `gtsummary` 2.6.1 `tbl_regression`: `estimate_fun` defaults to `label_style_sigfig()` (digits = 2) for untransformed coefficients and `label_style_ratio()` when `exponentiate = TRUE`; `pvalue_fun = label_style_pvalue(digits = 1)`. Source: `R/tbl_regression.R` line 95 and `R/label_style.R`. Digits are per number, not tied to the SE.
+  - `posterior` printing via `tibble`/`pillar`: pillar 1.11.1 shows three significant digits (`tibble(x = c(1.23456789, 0.000123456))` prints `1.23` and `0.000123`).
+- Not resolvable: the exact Stata `regress` default digit rule. The `set cformat` manual states only that the unset format is the "command-specific default" and gives maximum widths of 9, 5 and 8 characters (cformat, pformat, sformat), which a Statalist reply reads as total characters including sign and decimal point. No source states the default format itself. The manual's example outputs (`-.0065671`, `.0011662`, `40.08452`) suggest an adaptive fit to width 9, not fixed decimals, but that is inference. Stata is not installed here. Dropped.
 
 **Other facts.** No R `sigfig` package on CRAN (`signif_pad` is in `table1`). `broom::tidy.lm` does not round.
 
@@ -365,4 +369,4 @@ Done 2026-10-26: Gelman, PDG, Ehrenberg, TN 1297 section 7, EU guide, first pass
 4. Reader evidence: researched 2026-10-26 (section above); no experiment crosses digits with showing an interval. Jerez-Fernandez 2014 read. Buchanan and Piercey 2023 (closest design) has no accessible full text and was skipped. Still open: a study of that design (candidate for a small survey experiment).
 5. Chart-specific guidance: tick-label precision moved to the data-visualization branch (see Chart scales and units). Still open: tying data-label digits to the plotted interval.
 6. Rounding up to preserve conservatism vs nearest: see the asymmetric section; JCGM 101 uses nearest for endpoints.
-7. Software: researched and fact-checked 2026-10-26 (section above). Still open: `pint`, `gtsummary::tbl_regression` defaults, and the exact Stata `regress` digit rule (no Stata available).
+7. Software: researched and fact-checked 2026-10-26 (section above). Nothing left open except the undocumented Stata `regress` default, which was dropped (JRN-400).
