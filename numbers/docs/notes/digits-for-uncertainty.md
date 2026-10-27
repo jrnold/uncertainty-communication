@@ -203,8 +203,10 @@ Blackstone 2016 (paywall), Bland and Altman body text, STROBE E&E, Cochrane Hand
 Researched 2026-10-26 for JRN-386. Two things I ran myself: base R and `scales` 1.4.0 behaviour, and `pdground` and `uncertainties`
 existence and versions (RubyGems, PyPI). The rest was read from docs or source by a subagent and is **not re-verified
 line by line**; versions are as the agent reported them. Details and quotes: scratchpad `jrn386_findings.md`
-(not committed). Gaps: Stata `regress` default digits (`set cformat`), `outreg2`, `metRology`, whether Vega-Lite
-uses d3 `tickFormat` by default.
+(not committed). Fact-checked 2026-10-26 by a second subagent against docs, source and local runs (statsmodels, pandas, arviz 0.23.4,
+matplotlib, plotnine, `uncertainties`, `sigfig`, Vega 5.33 and Vega-Lite 5.23 were run; Stata was not available). No table value was wrong; corrections and the four former gaps are in the
+bullets and in "Fact-check results" below. Version numbers with `.9000`-style suffixes are GitHub dev builds; CRAN has modelsummary 2.6.0, gt 1.4.0,
+gtsummary 2.6.1, brms 2.23.0, posterior 1.7.0 (brms 2.23.2 and posterior 1.7.1 not verified).
 
 **Fixed decimals, same for estimate and SE (the common default).**
 
@@ -219,25 +221,32 @@ uses d3 `tickFormat` by default.
 | bayestestR / insight | `digits = 2` |
 | statsmodels 0.15.0 `summary()` | coefficients 4 decimals, SE, t, CI 3 decimals |
 | pandas 3.1.0 | `display.precision = 6` |
-| knitr `kable` | `digits = getOption('digits')`, passed to `round()` |
-| arviz 0.23.4 `az.summary` | docstring says 2, code rounds to 3 decimals |
+| knitr `kable` | `digits = getOption('digits')`, passed to `round()`, then `format()` pads each column to a common decimal count (1.50000 and 22.12346) |
+| arviz 0.23.x `az.summary` (the latest PyPI arviz, 1.3.0, has a different API) | docstring says 2, code rounds to 3 decimals |
 | matplotlib, plotnine/mizani, d3 (Altair secondary) ticks | one shared decimal count per axis, trailing zeros kept |
 
 **Significant digits, but per number or per column, not tied to the SE.**
 
 - gtsummary 2.6.1.9011: `style_sigfig` 2 digits; `style_ratio` 2 below 1 and 3 above.
 - posterior 1.7.1: stores full precision, rounds on print with pillar `sigfig = 3` per column (inferred from code, not run).
-- Stata `esttab` / `estout`: default is the adaptive `a3`, at least 3 significant digits.
+- Stata `esttab`: default `a3`, chosen per number: 3 significant decimals below 1 (0.00123456 shows as 0.00123), at least 4 digits above 1 (1.23456 shows as 1.235, 1234.56 as 1234.6). The SE uses the same rule independently, so estimate and SE do not share decimals; t is 2 decimals, p and R2 3. Plain `estout` defaults to `%9.0g`.
+- `outreg2`: default `auto(3)`, three significant digits not counting the units digit (the help says 1.234 and 0.123 might be displayed, while 12.345 or 0.1234 will be trimmed), chosen per number with no tie to the SE; fixed decimals are opt-in via `dec(#)` or `bdec`, `sdec`.
 - Opt-in only: gt `n_sigfig`, modelsummary `fmt_significant` (formats estimate, SE and CI together, row by row), Python `:.3g`.
 
 **Estimate tied to the uncertainty (the GUM / PDG rule), found only in uncertainty-specific packages.**
 
 - R `errors` 0.4.4: default 1 digit of uncertainty (`errors.digits`); `digits = "pdg"` gives the PDG rule.
-- Python `uncertainties` 3.2.3: "If no precision is given, the rounding rules from the Particle Data Group are used"; `.2u` sets the uncertainty's digits.
+- Python `uncertainties` 3.2.3: "If no precision is given, the rounding rules from the Particle Data Group are used"; `.2u` sets the uncertainty's digits. Run: `ufloat(0.8271, 0.1192)` prints `0.83+/-0.12` (PDG keeps two digits for leading digits 100 to 354) and `ufloat(12.2135, 0.03215)` prints `12.213+/-0.032`.
+- R `metRology` 0.9-29-2 (source read, not run): `GUM(..., sig.digits.U = 2)` rounds the expanded uncertainty U to 2 significant digits and the value to the same decimal place; its `print` methods use R's default digits with no tie to the uncertainty.
 - Python `sigfig` 1.4.0: `round(x, uncertainty=u)` keeps 1 digit of the uncertainty. The agent ran (12.2135, 0.03215) giving "12.21 ± 0.03" and (0.8271, 0.1192) giving "0.8 ± 0.1".
 - `pdground` 0.1.4 is a **Ruby gem** (2018, J.P. Araque), not an R or Python package. It rounds the central value and uncertainty by the PDG rule. Not on CRAN.
 - arviz-stats 1.3.3 `summary` (`round_to="auto"`): MCSE to 2 significant digits and the mean to the place of 2 x MCSE; not applied to the posterior sd.
 - pint 0.26.2 wraps `uncertainties`; the formatting delegation was not fully traced.
+
+**Fact-check results (2026-10-26).**
+- Stata `regress`: `set cformat` sets the format of coefficients, SEs and confidence limits (`set pformat` p-values, `set sformat` test statistics). Unset, the format is the command default, an adaptive `%9.0g`-like format; the manual's example prints `-.0065671` and `.0011662` for the weight coefficient and SE and `40.08452` and `2.02011` for the constant, t to 2 decimals and p to 3. So decimals vary per cell and estimate and SE do not share them. Source: [R] set cformat (https://www.stata.com/manuals/rsetcformat.pdf). The exact digit rule is inferred from that example, not stated.
+- Vega-Lite and Altair compile to Vega, whose axis `tickFormat` reimplements the d3 logic (`formatSpan` with `',f'` and `precisionFixed(tickStep)`): one decimal count per axis set by the tick step, trailing zeros kept, thousands separators. Rendered: [0, 0.25, 1.0] gives 0.0 to 1.0 in steps of 0.2; [0, 0.0003] gives 0.00000 to 0.00030; [0, 25000] gives 0 to 25,000 with commas. Log scales trim trailing zeros. Digits follow tick spacing, not uncertainty.
+- Not verified: `pint` formatting delegation; whether `gtsummary::tbl_regression` uses `style_sigfig` by default (only the `style_*` functions were checked); the pillar `sigfig = 3` default behind `posterior`.
 
 **Other facts.** No R `sigfig` package on CRAN (`signif_pad` is in `table1`). `broom::tidy.lm` does not round.
 
@@ -356,4 +365,4 @@ Done 2026-10-26: Gelman, PDG, Ehrenberg, TN 1297 section 7, EU guide, first pass
 4. Reader evidence: researched 2026-10-26 (section above); no experiment crosses digits with showing an interval. Jerez-Fernandez 2014 read. Still open: read Buchanan and Piercey 2023 (closest design), and a study of that design (candidate for a small survey experiment).
 5. Chart-specific guidance: tick-label precision moved to the data-visualization branch (see Chart scales and units). Still open: tying data-label digits to the plotted interval.
 6. Rounding up to preserve conservatism vs nearest: see the asymmetric section; JCGM 101 uses nearest for endpoints.
-7. Software: researched 2026-10-26 (section above). Still open: the unverified gaps listed there.
+7. Software: researched and fact-checked 2026-10-26 (section above). Still open: `pint`, `gtsummary::tbl_regression` defaults, and the exact Stata `regress` digit rule (no Stata available).
