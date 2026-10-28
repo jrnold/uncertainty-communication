@@ -1,0 +1,6 @@
+{
+  "name": "uncertainty-communication-plugin",
+  "description": "Write and review how documents state uncertainty: evidence-graded rules for probability words, intervals and likelihood versus confidence, and digit rules (PDG, GUM, Goldilocks rounding for ratios) with R helpers that round an estimate and its uncertainty together",
+  "version": "0.1.0",
+  "author": { "name": "Jeff Arnold" }
+}

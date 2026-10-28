@@ -1,0 +1,12 @@
+{
+  "name": "uncertainty-communication",
+  "owner": { "name": "Jeff Arnold" },
+  "metadata": { "description": "Marketplace for the uncertainty-communication plugin" },
+  "plugins": [
+    {
+      "name": "uncertainty-communication-plugin",
+      "source": "./",
+      "description": "Probability words, intervals and digits for uncertainty: evidence-graded writing rules and R rounding helpers (PDG, GUM, Goldilocks ratios)"
+    }
+  ]
+}

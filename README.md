@@ -1,14 +1,36 @@
 # uncertainty-communication
 
-How to write about and present uncertainty: the words that carry it, and the numbers that show it.
+How to write about and present uncertainty: the words that carry it, and the numbers that show it. The research,
+and a Claude Code plugin that applies it. The repo is its own plugin marketplace.
 
-| Folder | Question | Start with |
-|---|---|---|
-| [`words/`](words/README.md) | Which words and phrases for probability and uncertainty, and how readers interpret them (Kent, ICD 203, IPCC) | [`practical-rules.md`](words/practical-rules.md) |
-| [`numbers/`](numbers/README.md) | How many digits for an estimate, its uncertainty and its interval; how to write the interval | [`docs/notes/digits-for-uncertainty.md`](numbers/docs/notes/digits-for-uncertainty.md) |
+Moved here 2026-10-28 from `jrnold/projects` (`uncertainty-communication/`), with its history.
 
-`numbers/R/round-uncertainty.R` implements the digit rules (PDG, GUM, Goldilocks rounding for ratios). Run its tests from
-`numbers/tests/`. Research notes live in each folder's `docs/notes/`.
+## Install
+
+```text
+/plugin install uncertainty-communication-plugin --marketplace jrnold/uncertainty-communication
+```
+
+On older Claude Code, add the marketplace first: `/plugin marketplace add jrnold/uncertainty-communication`, then
+`/plugin install uncertainty-communication-plugin@uncertainty-communication`. For development, load it from a
+checkout: `claude --plugin-dir ~/code/uncertainty-communication`.
+
+| Path | Contents |
+|---|---|
+| [`words/`](words/README.md) | Which words and phrases for probability and uncertainty, and how readers interpret them (Kent, ICD 203, IPCC). Start with [`practical-rules.md`](words/practical-rules.md). |
+| [`numbers/`](numbers/README.md) | How many digits for an estimate, its uncertainty and its interval; how to write the interval. Start with [`docs/notes/digits-for-uncertainty.md`](numbers/docs/notes/digits-for-uncertainty.md). |
+| `numbers/R/round-uncertainty.R` | The digit rules (PDG, GUM, Goldilocks rounding for ratios, PDG asymmetric errors). Base R only. |
+| `skills/communicate-uncertainty/` | The plugin's skill: writes, reviews or rounds, reading `words/practical-rules.md` and the `numbers/` rules in place. |
+
+The rule files are the single source of truth: the skill reads them from the plugin root, so editing a rule changes
+the skill. Bump `version` in `.claude-plugin/plugin.json` when a rule changes.
 
 The two halves meet in one place: a number with its interval and a phrase for it (for example "about 1 in 4") should
 agree. Joint guidance on pairing them is not written yet.
+
+## Tests
+
+```bash
+cd numbers/tests && Rscript -e 'testthat::test_file("test-round-uncertainty.R")'
+claude plugin validate .
+```
