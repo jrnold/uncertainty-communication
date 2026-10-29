@@ -34,3 +34,18 @@ agree. Joint guidance on pairing them is not written yet.
 cd numbers/tests && Rscript -e 'testthat::test_file("test-round-uncertainty.R")'
 claude plugin validate .
 ```
+
+## Evals
+
+`evals/` holds a `claude plugin eval` suite for the `communicate-uncertainty` skill: a review that reports
+without editing (`review-memo`), a rewrite of a results section (`revise-results`), rounding a table of
+estimates and SEs (`round-table`), Goldilocks rounding of an odds ratio whose interval ends near 1
+(`round-ratio`), and a currency-formatting request that should not load the skill (`no-trigger`).
+
+```bash
+claude plugin eval . --scaffold --allow-tools Bash Write Edit --model claude-sonnet-5-5
+```
+
+`--scaffold` copies each case's `fixtures/` into the run's workspace. The rounding cases need `Rscript` on the
+path. Add `--runs 1` for a quick pass, or `--ablation none` to skip the no-plugin baseline arm. Results go to
+`evals/results/` (ignored).
