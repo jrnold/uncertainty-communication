@@ -30,12 +30,14 @@ round_interval(0.9831, 1.0881, 0.028, "gum1", "outward")
 
 - `round_asymmetric(est, minus, plus, rule)` follows PDG for asymmetric errors. Errors within 10% of their average are averaged and shown as `±`. Otherwise the narrower error sets the decimal place for both. `round_asymmetric(0.827, 0.367, 0.119)$text` gives `"0.83 +0.12 / -0.37"`.
 
+- `phrase_frequency(est, lower, upper, denom = NULL)` in `R/phrase-frequency.R` phrases a probability and its interval as a frequency, following [pairing rule 1](../pairing.md): "about 1 in 4" only if the whole interval fits between the phrase's neighbours, otherwise a range on one base. `phrase_frequency(0.26, 0.21, 0.31)$text` gives `"about 1 in 4"`; `phrase_frequency(0.26, 0.12, 0.40)$text` gives `"between about 1 in 10 and 4 in 10"`. `denom = 100` puts a comparison on one base (rule 3).
+
 `round_ratio` is my reading of Efird's one-sentence rule, not a published algorithm, and the PDG floor is my addition.
 
 ## Tests
 
 ```bash
-cd tests && Rscript -e 'testthat::test_file("test-round-uncertainty.R")'
+cd tests && Rscript -e 'testthat::test_dir(".")'
 ```
 
 Cases come from the PDG 2024 introduction, the NIST GLP 9 example, and the JCGM 101 asymmetric-interval example.
