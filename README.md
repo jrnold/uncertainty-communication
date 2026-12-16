@@ -3,7 +3,7 @@
 How to write about and present uncertainty: the words that carry it, and the numbers that show it. The research,
 and a Claude Code plugin that applies it. The repo is its own plugin marketplace.
 
-Moved here 2026-10-28 from `jrnold/projects` (`uncertainty-communication/`), with its history.
+Moved here 2026-10-28 from an earlier private repo, with its history.
 
 ## Install
 

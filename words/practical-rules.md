@@ -1,12 +1,12 @@
 # Writing about uncertainty: practical rules
 
-Rules for expressing probability and uncertainty in technical documents (memos, design docs, experiment write-ups, analysis reports). Each rule carries the grade used in `technical-writing/research/best-practices.md` in `jrnold/projects`:
+Rules for expressing probability and uncertainty in technical documents (memos, design docs, experiment write-ups, analysis reports). Each rule carries a grade for the evidence behind it:
 
 - **E**: empirical support from a study of readers.
 - **C**: consensus across standards bodies or guides, without a direct test.
 - **P**: a preference, where the sources are silent or disagree.
 
-Source details and what was actually read are in [`docs/notes/sources.md`](docs/notes/sources.md). Zotero collection: `Uncertainty Words`.
+Source details and what was actually read are in [`docs/notes/sources.md`](docs/notes/sources.md).
 
 ## The short version
 
@@ -101,6 +101,6 @@ Across five experiments (n = 5,780), communicating uncertainty made readers see 
 
 ## What the sources do not settle
 
-- Whether natural frequencies ("about 1 in 4") beat percentages for lay readers is mixed; see item 7 of `technical-writing/research/best-practices.md` in `jrnold/projects`.
+- Whether natural frequencies ("about 1 in 4") beat percentages for lay readers is mixed.
 - The studies test lay and intelligence-analyst readers with short vignettes. None tests engineers reading design docs.
 - Whether a fixed organization-wide scale improves a team's own writing over time has not been studied. Rule 3 is a consensus rule.

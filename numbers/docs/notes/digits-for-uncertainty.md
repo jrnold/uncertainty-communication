@@ -102,7 +102,7 @@ supports. They agree on two digits for different reasons, which is worth saying 
 
 ### Wainer (1997), "Improving Tabular Displays, With NAEP Tables as Examples and Inspirations" [read]
 
-*Journal of Educational and Behavioral Statistics* 22(1): 1-30 (Zotero `5XM8759A`; PDF in Drive `zotmoov/`, not attached to the item). Wainer's Rule I: "Round-a lot!", for three reasons:
+*Journal of Educational and Behavioral Statistics* 22(1): 1-30 (Zotero `5XM8759A`). Wainer's Rule I: "Round-a lot!", for three reasons:
 
 > Humans cannot understand more than two digits very easily. We can almost never justify more than two digits of accuracy statistically. We almost never care about accuracy of more than two digits.
 
@@ -168,7 +168,7 @@ rounding. Digit choice should be driven by posterior width; MCSE only needs to b
 
 ## Asymmetric, ratio and non-normal uncertainty
 
-Researched 2026-10-26 for JRN-383 (subagent; Efird, JCGM 101 5.5.2 and the SAP quotes spot-checked against the agent's
+Researched 2026-10-26 (subagent; Efird, JCGM 101 5.5.2 and the SAP quotes spot-checked against the agent's
 findings file; Efird's DOI against Crossref). Status per source in brackets.
 
 **Ratios and log-scale quantities.**
@@ -200,7 +200,7 @@ Blackstone 2016 (paywall), Bland and Altman body text, STROBE E&E, Cochrane Hand
 
 ## Software defaults
 
-Researched 2026-10-26 for JRN-386. Two things I ran myself: base R and `scales` 1.4.0 behaviour, and `pdground` and `uncertainties`
+Researched 2026-10-26. Two things I ran myself: base R and `scales` 1.4.0 behaviour, and `pdground` and `uncertainties`
 existence and versions (RubyGems, PyPI). The rest was read from docs or source by a subagent and is **not re-verified
 line by line**; versions are as the agent reported them. Details and quotes: scratchpad `jrn386_findings.md`
 (not committed). Fact-checked 2026-10-26 by a second subagent against docs, source and local runs (statsmodels, pandas, arviz 0.23.4,
@@ -246,7 +246,7 @@ gtsummary 2.6.1, brms 2.23.0, posterior 1.7.0 (the brms 2.23.2 and posterior 1.7
 **Fact-check results (2026-10-26).**
 - Stata `regress`: `set cformat` sets the format of coefficients, SEs and confidence limits (`set pformat` p-values, `set sformat` test statistics). Unset, the format is the command default, an adaptive `%9.0g`-like format; the manual's example prints `-.0065671` and `.0011662` for the weight coefficient and SE and `40.08452` and `2.02011` for the constant, t to 2 decimals and p to 3. So decimals vary per cell and estimate and SE do not share them. Source: [R] set cformat (https://www.stata.com/manuals/rsetcformat.pdf). The exact digit rule is inferred from that example, not stated.
 - Vega-Lite and Altair compile to Vega, whose axis `tickFormat` reimplements the d3 logic (`formatSpan` with `',f'` and `precisionFixed(tickStep)`): one decimal count per axis set by the tick step, trailing zeros kept, thousands separators. Rendered: [0, 0.25, 1.0] gives 0.0 to 1.0 in steps of 0.2; [0, 0.0003] gives 0.00000 to 0.00030; [0, 25000] gives 0 to 25,000 with commas. Log scales trim trailing zeros. Digits follow tick spacing, not uncertainty.
-- Resolved 2026-10-26 (JRN-400, checked by running or reading source):
+- Resolved 2026-10-26 (checked by running or reading source):
   - `pint` 0.26.2 delegates uncertainty formatting to `uncertainties`: a `pint` Quantity of `ufloat(12.2135, 0.03215)` prints `12.213+/-0.032 meter` and of `ufloat(0.8271, 0.1192)` prints `0.83+/-0.12 meter`, the PDG output.
   - `gtsummary` 2.6.1 `tbl_regression`: `estimate_fun` defaults to `label_style_sigfig()` (digits = 2) for untransformed coefficients and `label_style_ratio()` when `exponentiate = TRUE`; `pvalue_fun = label_style_pvalue(digits = 1)`. Source: `R/tbl_regression.R` line 95 and `R/label_style.R`. Digits are per number, not tied to the SE.
   - `posterior` printing via `tibble`/`pillar`: pillar 1.11.1 shows three significant digits (`tibble(x = c(1.23456789, 0.000123456))` prints `1.23` and `0.000123`).
@@ -284,7 +284,7 @@ helper in the house style or an option wrapper around those packages.
 
 Pattern: journal and agency guides specify **decimal places** because they are easy to enforce, and the
 methodologists (Cole, Ehrenberg, Vehtari, Astier and Wolak) argue for **significant digits tied to
-precision**. Checked 2026-10-26 for JRN-382: APA 7, ONS, AP, Chicago 18, Urban. The new guides repeat the pattern: APA 7 and ONS
+precision**. Checked 2026-10-26: APA 7, ONS, AP, Chicago 18, Urban. The new guides repeat the pattern: APA 7 and ONS
 are the only ones that tie digits to use or precision, and neither ties them to a stated uncertainty. AP's two-decimal cap is
 a ceiling, not a link to precision, and AP has no entry on margin of error; the link is Poynter's advice. Chicago 18 has no digit rule at all. None says to keep one or two digits of
 the uncertainty and round the estimate to match.
@@ -294,7 +294,7 @@ Dropped by decision (2026-10-26): the **FT Style Guide** and the **Times Style G
 
 ## Evidence on readers
 
-Researched 2026-10-26 for JRN-384 (subagent; DOIs checked against Crossref and the Witteman and van der Bles numbers against the agent's findings file).
+Researched 2026-10-26 (subagent; DOIs checked against Crossref and the Witteman and van der Bles numbers against the agent's findings file).
 **Headline: no experiment found varies the digits of an estimate or its interval endpoints crossed with showing or not showing an interval.**
 The evidence is on point estimates without intervals, so "go coarser for readers" (Bottom line 4) is **extrapolated from point-estimate studies plus
 the convergence of style guides and methodologists**, not shown for estimate-plus-interval displays.
@@ -322,7 +322,7 @@ benefit of extra digits shows up in lab advice and quiz settings, depends on a h
 numbers (Olsen, Witteman). Whether extra digits next to an interval mislead readers is untested.
 
 **Added after a fact-check (2026-10-26, subagent; DOIs checked against Crossref).**
-- Closest hit to the gap: Buchanan and Piercey (2023), "Forecast Rounding, Forecast Uncertainty, Managers' Language, and Investors' Judgments", *J Financial Reporting* 8(2), [doi:10.2308/jfr-2020-002](https://doi.org/10.2308/jfr-2020-002) [abstract only]. Three experiments cross a rounded (10 percent) against an unrounded (9.73, 10.00 or 10.27 percent) sales-growth forecast with forecast uncertainty and find no replicable effects. Whether the uncertainty is a displayed interval or a verbal description is not known. The uncertainty is the forecast environment, not necessarily an interval shown beside the number. No accessible version exists (publisher PDF behind a bot check, no open-access or working-paper copy), so JRN-395 was skipped and the abstract is all that was read.
+- Closest hit to the gap: Buchanan and Piercey (2023), "Forecast Rounding, Forecast Uncertainty, Managers' Language, and Investors' Judgments", *J Financial Reporting* 8(2), [doi:10.2308/jfr-2020-002](https://doi.org/10.2308/jfr-2020-002) [abstract only]. Three experiments cross a rounded (10 percent) against an unrounded (9.73, 10.00 or 10.27 percent) sales-growth forecast with forecast uncertainty and find no replicable effects. Whether the uncertainty is a displayed interval or a verbal description is not known. The uncertainty is the forecast environment, not necessarily an interval shown beside the number. No accessible version exists (publisher PDF behind a bot check, no open-access or working-paper copy), so the full text was skipped and the abstract is all that was read.
 - Context, not reader experiments: Barnett (2018), *F1000Research* 7:1576, [doi:10.12688/f1000research.14488.3](https://doi.org/10.12688/f1000research.14488.3), audits decimals in 43,000 percents from 2017 abstracts (55% followed guidelines, 33% used too many places; percents tied to CIs excluded). Freese (2014), "Defending the Decimals", *Sociological Science*, [doi:10.15195/v1.a29](https://doi.org/10.15195/v1.a29), argues extra digits let readers recover p-values, a counterweight to "go coarser". Elliott (2026), "Spurious precision", *Optom Vis Sci*, [doi:10.1002/ovs2.70073](https://doi.org/10.1002/ovs2.70073), is apparently commentary (no abstract retrieved). Ferson et al. (2015), "Natural language of uncertainty: numeric hedge words", *Int J Approx Reasoning*, [doi:10.1016/j.ijar.2014.11.003](https://doi.org/10.1016/j.ijar.2014.11.003), unread.
 - Author and topic searches (Hullman, Padilla, Kay, Joslyn, Zikmund-Fisher, Fagerlin, Peters, Gigerenzer, Spiegelhalter, Fischhoff, Budescu) on Crossref and OpenAlex found no digit-count manipulation next to an interval.
 - Olsen (2013) full text is in Zotero, so it is not abstract-only; its abstract (N = 1,156) matches the note.
@@ -336,7 +336,7 @@ data behind the calculation and that most social sciences are one- or two-digit 
 
 ## Chart scales and units
 
-Tick-label positions, "nice" numbers and tick-label precision were researched for JRN-385 and moved to the
+Tick-label positions, "nice" numbers and tick-label precision were researched and moved to the
 data-visualization branch (`data-visualization/research_notes/Data visualization style guide research/tick_label_precision_and_nice_numbers.md`,
 commit 8edcbfb8). The one finding that bears on this note: tick-label digits follow the **tick spacing** (one shared
 decimal count per axis, trailing zeros kept), while the digits of an estimate follow its **uncertainty** and drop trailing
@@ -363,10 +363,10 @@ Done 2026-10-26: Gelman, PDG, Ehrenberg, TN 1297 section 7, EU guide, first pass
 
 1. Still unread in full: Oppenheimer et al. 2014, van der Bles et al. (2019, 2020; both in Zotero, neither varies digits), the Economist Style Guide
    itself, and TN 1297's PDF (needs OCR). Wainer (1997) read 2026-10-26.
-2. Style guides: none left to read. FT, Times and Tufte dropped. Economist read via the 2023 edition (see Style guides). JRN-382 covered APA 7, ONS, AP 57th, Chicago 18, Urban.
+2. Style guides: none left to read. FT, Times and Tufte dropped. Economist read via the 2023 edition (see Style guides). An earlier check covered APA 7, ONS, AP 57th, Chicago 18, Urban.
 3. Asymmetric and non-normal uncertainty: researched 2026-10-26 (section above). Still open: no general guidance on
    coverage-preserving rounding for display; skewed-posterior digits beyond Vehtari.
-4. Reader evidence: researched 2026-10-26 (section above); no experiment crosses digits with showing an interval. Jerez-Fernandez 2014 read. Buchanan and Piercey 2023 (closest design) has no accessible full text and was skipped. The gap stays open: a survey experiment on that design was considered and decided against (JRN-396 canceled).
+4. Reader evidence: researched 2026-10-26 (section above); no experiment crosses digits with showing an interval. Jerez-Fernandez 2014 read. Buchanan and Piercey 2023 (closest design) has no accessible full text and was skipped. The gap stays open: a survey experiment on that design was considered and decided against.
 5. Chart-specific guidance: tick-label precision moved to the data-visualization branch (see Chart scales and units). Still open: tying data-label digits to the plotted interval.
 6. Rounding up to preserve conservatism vs nearest: see the asymmetric section; JCGM 101 uses nearest for endpoints.
-7. Software: researched and fact-checked 2026-10-26 (section above). Nothing left open except the undocumented Stata `regress` default, which was dropped (JRN-400).
+7. Software: researched and fact-checked 2026-10-26 (section above). Nothing left open except the undocumented Stata `regress` default, which was dropped.

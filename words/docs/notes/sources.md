@@ -1,6 +1,6 @@
 # Sources and verification status
 
-Checked 2026-10-26. All items are in Zotero collection `Uncertainty Words` (library 1265395). "Read" means I read the full text or the relevant sections. "Abstract only" means I saw the abstract or a secondary summary and did not read the paper, so claims from it are weaker.
+Checked 2026-10-26. "Read" means I read the full text or the relevant sections. "Abstract only" means I saw the abstract or a secondary summary and did not read the paper, so claims from it are weaker.
 
 | Source | Zotero | Status | Used for |
 |---|---|---|---|
