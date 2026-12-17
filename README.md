@@ -1,5 +1,10 @@
 # uncertainty-communication
 
+[![version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjrnold%2Funcertainty-communication%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version)](.claude-plugin/plugin.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Status: active.** Maintained and changing.
+
 How to write about and present uncertainty: the words that carry it, and the numbers that show it. The research,
 and a Claude Code plugin that applies it. The repo is its own plugin marketplace.
 
@@ -8,12 +13,11 @@ Moved here 2026-10-28 from an earlier private repo, with its history.
 ## Install
 
 ```text
-/plugin install uncertainty-communication-plugin --marketplace jrnold/uncertainty-communication
+/plugin marketplace add jrnold/uncertainty-communication
+/plugin install uncertainty-communication-plugin@uncertainty-communication
 ```
 
-On older Claude Code, add the marketplace first: `/plugin marketplace add jrnold/uncertainty-communication`, then
-`/plugin install uncertainty-communication-plugin@uncertainty-communication`. For development, load it from a
-checkout: `claude --plugin-dir ~/code/uncertainty-communication`.
+For development, load it from a checkout: `claude --plugin-dir ~/code/uncertainty-communication`.
 
 | Path | Contents |
 |---|---|
@@ -52,3 +56,7 @@ claude plugin eval . --scaffold --allow-tools Bash Write Edit --model claude-son
 `--scaffold` copies each case's `fixtures/` into the run's workspace. The rounding cases need `Rscript` on the
 path. Add `--runs 1` for a quick pass, or `--ablation none` to skip the no-plugin baseline arm. Results go to
 `evals/results/` (ignored).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
