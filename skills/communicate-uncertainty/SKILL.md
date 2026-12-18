@@ -32,7 +32,7 @@ Work in this order for each probability, estimate or hedge in the text:
 2. If a word stays, is the number beside it, number first (rule 2), from one scale used throughout (rule 3)? The default scale is ICD 203; a project scale overrides it.
 3. Is the event defined precisely enough to score (rules 13 and 14a)?
 4. Rare or extreme events: numbers, not words (rule 5).
-5. Is each interval named by level and type (rules 8 and 9)?
+5. Is each interval's type and coverage named at its first use, and again wherever it could be misread (another level or type nearby, a standalone caption)? After that, is it in a compact form such as "34 (29 to 39)" rather than repeating the label (rules 8 and 9)?
 6. Are likelihood and confidence kept apart, and is the source of the uncertainty stated (rules 10 and 11)?
 7. Stacked or blanket hedges, and hedges on things the author knows (rule 12).
 

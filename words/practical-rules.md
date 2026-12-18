@@ -12,7 +12,7 @@ Source details and what was actually read are in [`docs/notes/sources.md`](docs/
 
 1. Give the number. Add a word only if the reader needs one.
 2. If you use a word, put the number next to it, in the same sentence.
-3. State the interval and what it covers.
+3. State the interval and what it covers the first time it appears; after that, use a compact form.
 4. Keep "how likely" apart from "how sure am I".
 5. Say what drives the uncertainty and what would change it.
 
@@ -60,8 +60,10 @@ How readers translate a probability word depends on the event's base rate (Walls
 **8. Flag an estimate as an estimate and give the range it comes from (E).**
 This format raised readers' awareness of uncertainty in a BBC News field experiment, with a small effect on trust (van der Bles et al. 2020). Write "estimated 1.48 million (1.41 to 1.56 million)", and say what the range is: a 95% confidence interval, a credible interval, or a spread across scenarios. Give a best estimate with the range. Dhami & Mandel (2022) review studies where readers took a range as normal, uniform or U-shaped, or treated one bound as the most likely value, and where ranges delayed decisions.
 
-**9. Name the interval's level and type (C).**
-"95% CI", "80% credible interval", "min to max across five seeds". Do not give a bare "±". This is a consensus rule, not a tested one.
+**9. Name an interval's type and coverage the first time it appears, and again where it could be misread; otherwise use a compact form (C for naming, P for the compact form).**
+At first use, say what the interval is and what it covers: "95% CI", "80% credible interval", "95% interval from resampling questions", "min to max across five seeds". One sentence can define it for a whole document or section: "Ranges in parentheses are 95% intervals from resampling questions." After that, write the compact form, "34 (29 to 39)", without repeating the label. Name it again where the reader could take it for something else: a different level or type in the same document (a prediction interval beside confidence intervals, an 80% beside 95%), a figure or table that may be read on its own (state it in each caption), or a section far from the definition that a reader may jump to. Never give a bare "±": write "mean (SD)", or say what follows the ±.
+
+Basis. Reporting guidelines take a 95% confidence interval as the default form of an estimate's precision (CONSORT 2010 item 17a; SAMPL, which also says "mean (SD), not mean ± SD"), and NIST TN 1297 requires saying what a ± number is (its coverage factor or level). None says "state the level" in so many words, and no reader study tests a labelled interval against an unlabelled one, so naming is graded C and the define-once compact form is my preference (P). A label is necessary but not enough: a clear key did not stop a third of readers misreading a forecast interval, while plain text did (Savelli & Joslyn 2013, via Joslyn & Savelli 2021), and readers shown a confidence interval still overstated how often a treatment helps an individual (Hofman et al. 2020). Where you can, give the interval as numbers in the text, not only in a chart. Quotes and read status: [`docs/notes/sources.md`](docs/notes/sources.md#rule-9-naming-an-intervals-level-and-type).
 
 ### Likelihood versus confidence
 

@@ -47,7 +47,7 @@ claude plugin validate .
 without editing (`review-memo`), a rewrite of a results section (`revise-results`), rounding a table of
 estimates and SEs (`round-table`), Goldilocks rounding of an odds ratio whose interval ends near 1
 (`round-ratio`), three pairing cases (`phrase-wide-interval`, `phrase-comparison`, `phrase-word-band`: pairing
-rules 1, 3 and 4), and a currency-formatting request that should not load the skill (`no-trigger`).
+rules 1, 3 and 4), a results section that repeats its interval label for every number and should name it once and then go compact (`label-once`: words rule 9), and a currency-formatting request that should not load the skill (`no-trigger`).
 
 ```bash
 claude plugin eval . --scaffold --allow-tools Bash Write Edit --model claude-sonnet-5-5

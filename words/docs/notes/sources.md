@@ -34,8 +34,41 @@ My first answer, from search summaries, differed from the sources in these ways:
 - **Hyland 1998 and "nobody has tested".** Hyland's own closing chapter lists the effect of hedges on recall, comprehension and persuasiveness as unstudied, as of 1998. I have not searched for later tests, so rule 12 now says only that.
 - **Dhami & Mandel on combined formats.** Rule 2 had treated number-plus-word as simply helpful. The review reports a more mixed picture; see rule 2.
 
+## Rule 9: naming an interval's level and type
+
+Checked 2026-12-17, prompted by the question of what backs rule 9. Rule 9 was written on 2026-10-26 with no source; its
+"consensus" grade rested on no named guide. None of the sources in the table above says anything about labelling
+intervals. What I found when I looked (quotes are from a subagent's reading, and I spot-checked none of them myself):
+
+| Source | Zotero | Status | What it says |
+|---|---|---|---|
+| CONSORT 2010 Explanation and Elaboration (Moher et al., *BMJ* 340:c869) | UNZREFL4 | Read, item 17a (PDF attached) | Checklist 17a: "the estimated effect size and its precision (such as 95% confidence interval)". E&E: "It is customary to present a 95% confidence interval"; "Standard errors and confidence intervals are not appropriate for describing variability—they are inferential rather than descriptive statistics." 95% is an example and a custom; no instruction to state the level or type, nothing on ± |
+| CONSORT 2025 | none | Not read | A search result puts the precision item at 26, still with "95% confidence interval" as the example; wording not confirmed |
+| Lang & Altman, SAMPL guidelines (*Int J Nurs Stud* 52(1):5-9, 2015; first in the 2013 *Science Editors' Handbook*) | none | Read (full text, a course-site copy of the PDF) | "Use the form: mean (SD), not mean ± SD." "Do NOT use the standard error of the mean (SE) to indicate the precision of an estimate. The SE is essentially a 68% confidence coefficient: use the 95% confidence coefficient instead." Precision is "usually a 95% confidence interval". Recommends 95% but never says "state the level". The cover note (search summary only) says the guidelines were not produced through a formal consensus process |
+| ICMJE Recommendations, section III.D "Statistics" | none | Read via a web fetch summary | "present them with appropriate indicators of measurement error or uncertainty (such as confidence intervals)". Nothing on level, type or ± |
+| Taylor & Kuyatt 1994, NIST TN 1297, section 7 | none | Read (NIST PDF) | 7.1: "Report U together with the coverage factor k used to obtain it, or report u_c"; a level of confidence is "often desirable … the basis for such a statement must be given". 7.4: a level that "differs significantly from 95 percent or 68 percent … should be so stated". The 7.3 examples spell out what the number after ± is. The only source that makes the label mandatory; it is about measurement uncertainty, not statistical estimates |
+| APA Publication Manual, 7th ed., sections 6.40 to 6.45 | none | Blocked (apastyle.apa.org and Purdue OWL refused fetches) | The free Numbers and Statistics Guide (2024) only points to those sections. Search snippets show the "95% CI [LL, UL]" form and one attributes a "state the level" rule to the 6th ed. p. 117; unverified, do not cite |
+
+Reader studies, checked because the plot-style plugin's UNC-2 rule cites "Hofman; Joslyn" for "readers cannot tell SE
+from 95% CI from PI". A subagent read the first 10 of 12 to 14 pages of each PDF:
+
+| Source | Zotero | Status | What it shows |
+|---|---|---|---|
+| Hofman, Goldstein & Hullman 2020, CHI, doi:10.1145/3313831.3376454 | V97CPZMU | Read pp. 1 to 10 of 12 (Experiment 2's end and section 5 unread) | Two preregistered MTurk experiments (Exp. 1: 1,743 after attention check). Readers shown a 95% CI rather than a 95% prediction interval paid more for the treatment (80 vs 50 Ice Dollars) and overstated its probability of superiority (86% vs 67%; true 57%). A caption with extra information narrowed the gap (72 vs 54) but did not close it. The SE/SD/CI confusion it mentions is cited from earlier work, not tested. No labelled versus unlabelled comparison |
+| Joslyn & Savelli 2021, *Frontiers in Computer Science* 2:590232, doi:10.3389/fcomp.2020.590232 | X6NTG2EM | Read pp. 1 to 10 (a review) | Reports Savelli & Joslyn 2013 (*Applied Cognitive Psychology* 27(4):527-541, doi:10.1002/acp.2932; not read): with "a prominent key containing a simple, straightforward definition of each number", 36% read an 80% predictive interval's bounds as the day's high and night's low. Moving the key, reversing the bracket, a ± format and reading the key aloud left errors at about the same rate; a text-only format reached 94% correct |
+| Kale, Kay & Hullman 2019, CHI, doi:10.1145/3290605.3300432 | 6N4RD3T5 | Read pp. 1 to 10 of 14 | Interviews with 11 researchers about analysis choices. Nothing on interval labels, SE, CI or PI |
+
+**Net.** Reporting guidelines treat a 95% confidence interval as the default form of a precision statement (CONSORT,
+SAMPL) and SAMPL rejects "mean ± SD". Only NIST requires saying what a ± number is. No guideline checked says "state the
+level" in those words, and APA, which may, could not be read. No reader study tests labelling against no label. The
+closest evidence, Joslyn, finds that a clear key does not stop a common misreading of a drawn interval, and that plain
+text does better; Hofman finds that the interval type changes readers' beliefs a lot, and that a caption only partly
+corrects it. Rule 9 stays at **C** for naming, with this basis stated in the rule. Its define-once, compact-thereafter form (added 2026-12-17) is a preference (**P**): no source checked addresses repeating the label. UNC-2's "readers cannot tell SE from 95% CI from
+PI" overstates Hofman and Joslyn.
+
 ## Not yet done
 
 - Remaining unread: the rest of Dhami & Mandel (pages 11 to 13, references), the 2012 paper's online resource, the 2014 supplementary appendices, and most of Hyland. Mastrandrea 2011 and van der Bles 2019 have PDFs but I have not read them.
 - Dhami & Mandel cite studies I have not checked that bear on rules 2 and 8: word-before-number credibility effect (their refs 18 to 20), range misreadings (refs 71 to 74), and brackets raising IPCC agreement from 28% to 54% (ref 7).
+- Rule 9 gaps: APA 7 sections 6.40 to 6.45, the CONSORT 2025 text, Savelli & Joslyn 2013, the GUM itself, and the last pages of the Hofman, Joslyn & Savelli and Kale PDFs.
 - Not searched: Teigen & Brun on the directionality of probability words ("a chance" vs "a risk"), Fischhoff on risk communication, the UK Defence Intelligence "Probability Yardstick", and NATO AJP-2.1.
